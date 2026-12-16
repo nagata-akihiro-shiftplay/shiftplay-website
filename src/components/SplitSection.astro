@@ -1,0 +1,32 @@
+---
+// Service-page section: heading in a narrow left column, content on the right (stacks on
+// phones). `tone` alternates the background between white and the light-gray surface.
+import SectionHeading from './SectionHeading.astro';
+import RevealOnScroll from './RevealOnScroll.astro';
+
+interface Props {
+  id: string;
+  eyebrow: string;
+  title: string;
+  tone?: 'white' | 'surface';
+}
+
+const { id, eyebrow, title, tone = 'white' } = Astro.props;
+---
+
+<RevealOnScroll
+  as="section"
+  id={id}
+  class:list={['scroll-mt-20', tone === 'surface' && 'bg-surface']}
+>
+  <div
+    class="container-full section-px flex flex-col gap-7 py-[clamp(56px,7vw,88px)] min-[861px]:flex-row min-[861px]:gap-[clamp(40px,5vw,72px)]"
+  >
+    <div class="min-[861px]:flex-[0_1_280px]">
+      <SectionHeading eyebrow={eyebrow} title={title} size="md" />
+    </div>
+    <div class="min-w-0 min-[861px]:flex-[1_1_520px]">
+      <slot />
+    </div>
+  </div>
+</RevealOnScroll>

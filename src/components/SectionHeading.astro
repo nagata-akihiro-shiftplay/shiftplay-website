@@ -1,0 +1,52 @@
+---
+// Section heading used site-wide since the 2026-12-17 redesign: small English eyebrow in
+// the logo's navy (Inter, wide tracking) + Japanese heading + optional lead line.
+// `tone="dark"` is for the navy band (Home お問い合わせ); `as="h1"` for page headers.
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+  as?: 'h1' | 'h2';
+  size?: 'xl' | 'lg' | 'md';
+  tone?: 'light' | 'dark';
+}
+
+const { eyebrow, title, lead, as = 'h2', size = 'lg', tone = 'light' }: Props = Astro.props;
+const Heading = as;
+
+const titleSizes: Record<NonNullable<Props['size']>, string> = {
+  xl: 'text-[clamp(30px,4.4vw,44px)]',
+  lg: 'text-[clamp(26px,3.2vw,34px)]',
+  md: 'text-[clamp(22px,2.6vw,28px)]',
+};
+const titleSize = titleSizes[size];
+---
+
+<div class="flex flex-col gap-2.5">
+  <p
+    class:list={[
+      'font-en m-0 text-xs font-semibold tracking-[0.16em] min-[701px]:text-[13px]',
+      tone === 'dark' ? 'text-band-label' : 'text-eyebrow',
+    ]}
+  >
+    {eyebrow}
+  </p>
+  {/* auto-phrase keeps Japanese words whole when the title wraps (Chromium; others ignore it). */}
+  <Heading
+    class:list={['m-0 leading-[1.4] font-bold text-balance [word-break:auto-phrase]', titleSize]}
+  >
+    {title}
+  </Heading>
+  {
+    lead && (
+      <p
+        class:list={[
+          'm-0 mt-1 text-[15px] leading-[1.9]',
+          tone === 'dark' ? 'text-band-sub' : 'text-muted',
+        ]}
+      >
+        {lead}
+      </p>
+    )
+  }
+</div>

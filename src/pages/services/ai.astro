@@ -1,16 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import GhostHeading from '../../components/GhostHeading.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import AnchorNav from '../../components/AnchorNav.astro';
-import SectionTitle from '../../components/SectionTitle.astro';
-import TagChip from '../../components/TagChip.astro';
 import PriceTable from '../../components/PriceTable.astro';
 import FlowSteps from '../../components/FlowSteps.astro';
 import CTASection from '../../components/CTASection.astro';
+import SplitSection from '../../components/SplitSection.astro';
+import FeatureList from '../../components/FeatureList.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
 import RevealOnScroll from '../../components/RevealOnScroll.astro';
-import Divider from '../../components/Divider.astro';
-
-const sectionClass = 'container-full section-px scroll-mt-28 py-[clamp(28px,5vw,48px)]';
 
 const quickNav = [
   { num: '01', label: 'こんなお悩み', href: '#problem' },
@@ -78,73 +76,57 @@ const flow = [
   description="「AIを何に使えばいいか分からない」段階から、業務の棚卸し・AIツールの選定・導入・定着までを伴走します。初回相談無料。"
   activeNav="service"
 >
-  <section class="container-full section-px pt-[clamp(36px,6vw,64px)] pb-[clamp(24px,4vw,40px)]">
-    <GhostHeading
-      watermark="AI SUPPORT"
-      label="その他AI支援"
-      watermarkClass="text-[clamp(40px,8vw,76px)]"
-      labelRowClass="mb-5"
-      headingLevel="h1"
-    />
-    <p class="m-0 mb-8 text-[clamp(20px,2.6vw,26px)] leading-[1.5] font-extrabold">
-      AIを使って、日々の仕事をもっと軽く。
-    </p>
+  <PageHeader
+    eyebrow="SERVICE 02 — AI SUPPORT"
+    title="その他AI支援"
+    lead="AIを使って、日々の仕事をもっと軽く。"
+    breadcrumb={[{ label: 'サービス', href: '/#services' }, { label: 'その他AI支援' }]}
+  >
     <AnchorNav items={quickNav} />
-  </section>
+  </PageHeader>
 
-  <section id="problem" class={sectionClass}>
-    <SectionTitle eyebrow="PROBLEM" subLabel="01 — こんなお悩みはありませんか" />
-    <div class="bg-card rounded-block flex max-w-[46em] flex-col gap-4 p-[clamp(20px,3vw,32px)]">
+  <SplitSection id="problem" eyebrow="01 — PROBLEM" title="こんなお悩みはありませんか">
+    <ul class="bg-surface rounded-card m-0 flex list-none flex-col gap-4 p-[clamp(20px,3vw,32px)]">
       {
         problems.map((item) => (
-          <div class="text-ink flex gap-2.5 text-sm leading-[1.8]">
-            <span class="bg-accent mt-[9px] h-1.5 w-1.5 flex-none rounded-full" />
+          <li class="flex gap-3 text-sm leading-[1.8] min-[701px]:text-[15px]">
+            <span class="bg-accent mt-[10px] h-1.5 w-1.5 flex-none" aria-hidden="true" />
             <span>{item}</span>
-          </div>
+          </li>
         ))
       }
-    </div>
-  </section>
+    </ul>
+  </SplitSection>
 
-  <Divider containerClass="container-full" />
-
-  <RevealOnScroll as="section" id="overview" class={sectionClass}>
-    <SectionTitle eyebrow="OVERVIEW" subLabel="02 — サービス概要" />
-    <p class="m-0 mb-4 text-[clamp(18px,2.2vw,22px)] leading-[1.5] font-extrabold">
+  <SplitSection id="overview" eyebrow="02 — OVERVIEW" title="サービス概要" tone="surface">
+    <p class="m-0 text-[clamp(18px,2vw,21px)] leading-[1.5] font-bold">
       まずは、業務の棚卸しから。
     </p>
-    <p class="text-muted m-0 mb-6 max-w-[46em] text-[15px] leading-[1.9]">
+    <p class="m-0 mt-4 text-[15px] leading-[2] text-[#2e3847] min-[701px]:text-base">
       AIは、導入すること自体が目的ではありません。大切なのは、どの仕事にAIを使うと効果が出るのかを見極めること。ShiftPlayでは、日々の業務を一緒に洗い出し、AIに任せられる仕事と人が担うべき仕事を整理するところからサポートします。そのうえで、合ったAIツールの選定から導入、日々の業務に定着するまで伴走します。
     </p>
-    <div class="flex flex-wrap gap-2.5">
-      {menu.map((item) => <TagChip class="rounded-lg px-4 py-[9px] text-[13px]">{item}</TagChip>)}
+    <div class="mt-8">
+      <FeatureList items={menu} />
+    </div>
+  </SplitSection>
+
+  <SplitSection id="price" eyebrow="03 — PRICE" title="料金">
+    <PriceTable rows={prices} notes={priceNotes} />
+  </SplitSection>
+
+  <RevealOnScroll as="section" id="flow" class="bg-surface scroll-mt-20">
+    <div class="container-full section-px py-[clamp(56px,7vw,88px)]">
+      <SectionHeading eyebrow="04 — FLOW" title="相談から定着までの流れ" size="md" />
+      <div class="mt-[clamp(28px,4vw,44px)]">
+        <FlowSteps steps={flow} />
+      </div>
     </div>
   </RevealOnScroll>
 
-  <Divider containerClass="container-full" />
-
-  <RevealOnScroll as="section" id="price" class={sectionClass}>
-    <SectionTitle eyebrow="PRICE" subLabel="03 — 料金" />
-    <PriceTable rows={prices} notes={priceNotes} />
-  </RevealOnScroll>
-
-  <Divider containerClass="container-full" />
-
-  <RevealOnScroll
-    as="section"
-    id="flow"
-    class="container-full section-px scroll-mt-28 pt-[clamp(28px,5vw,48px)] pb-[clamp(56px,7vw,80px)]"
-  >
-    <SectionTitle eyebrow="FLOW" subLabel="04 — 相談から定着までの流れ" />
-    <FlowSteps steps={flow} />
-  </RevealOnScroll>
-
-  <section class="container-full section-px pb-[clamp(56px,7vw,80px)]">
-    <CTASection
-      heading="AI活用についてのご相談はこちら"
-      description="初回のご相談は無料です。何から始めればいいか分からない段階でも、お気軽にお問い合わせください。"
-      ctaLabel="お問い合わせ"
-      ctaHref="/contact"
-    />
-  </section>
+  <CTASection
+    heading="AI活用についてのご相談はこちら"
+    description="初回のご相談は無料です。何から始めればいいか分からない段階でも、お気軽にお問い合わせください。"
+    ctaLabel="お問い合わせ"
+    ctaHref="/contact"
+  />
 </BaseLayout>

@@ -1,6 +1,6 @@
 ---
-// White price card (label + note on the left, amount on the right) plus "※" footnotes,
-// shared by the /services/* pages.
+// Price card (label + note on the left, amount on the right) plus "※" footnotes, shared by
+// the /services/* pages. Label and amount are vertically centred on each other.
 interface PriceRow {
   label: string;
   note: string;
@@ -16,19 +16,19 @@ interface Props {
 const { rows, notes = [] } = Astro.props;
 ---
 
-<div class="border-border rounded-block border bg-white px-[clamp(20px,3vw,32px)]">
+<div class="border-border rounded-card border bg-white">
   {
     rows.map((row) => (
-      <div class="border-border-soft flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b py-5 last:border-b-0">
+      <div class="border-border flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b px-[clamp(20px,3vw,32px)] py-[clamp(20px,2.6vw,28px)] last:border-b-0">
         <div>
-          <div class="text-[15px] font-extrabold">{row.label}</div>
-          <div class="text-faint mt-1 text-xs">{row.note}</div>
+          <div class="text-base font-bold min-[701px]:text-[17px]">{row.label}</div>
+          <div class="text-faint mt-1 text-xs min-[701px]:text-[13px]">{row.note}</div>
         </div>
         <div class="ml-auto flex items-baseline gap-1">
-          <span class="text-[clamp(26px,3.4vw,34px)] leading-none font-extrabold tracking-[-0.01em] tabular-nums">
+          <span class="font-en text-accent text-[clamp(26px,3vw,34px)] leading-none font-bold tabular-nums">
             {row.amount}
           </span>
-          {row.unit && <span class="text-muted text-sm font-bold">{row.unit}</span>}
+          {row.unit && <span class="text-sm min-[701px]:text-[15px]">{row.unit}</span>}
         </div>
       </div>
     ))
@@ -36,7 +36,7 @@ const { rows, notes = [] } = Astro.props;
 </div>
 {
   notes.length > 0 && (
-    <div class="text-faint mt-4 flex flex-col gap-1 text-xs leading-[1.8]">
+    <div class="text-muted mt-4 flex flex-col gap-1 text-xs leading-[1.9] min-[701px]:text-[13px]">
       {notes.map((note) => (
         <p class="m-0">※ {note}</p>
       ))}

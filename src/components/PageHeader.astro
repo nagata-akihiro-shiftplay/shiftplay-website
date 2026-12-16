@@ -1,0 +1,63 @@
+---
+// Interior page header (2026-12-17 redesign): light-gray band with breadcrumb, English
+// eyebrow, the page's <h1> and an optional lead line. Anything passed as children (the
+// in-page AnchorNav on the service pages) goes below the lead.
+import SectionHeading from './SectionHeading.astro';
+
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+  breadcrumb: Crumb[];
+  /** Match the page body's width so the title and the content share a left edge. */
+  containerClass?: string;
+}
+
+const { eyebrow, title, lead, breadcrumb, containerClass = 'container-full' } = Astro.props;
+---
+
+<section class="bg-surface border-border border-b">
+  <div class:list={[containerClass, 'section-px pt-6 pb-[clamp(44px,6vw,72px)]']}>
+    <nav aria-label="パンくずリスト" class="text-faint text-xs min-[701px]:text-[13px]">
+      <ol class="m-0 flex list-none flex-wrap items-center gap-x-2.5 p-0">
+        <li><a href="/" class="text-muted hover:text-ink no-underline">ホーム</a></li>
+        {
+          breadcrumb.map((crumb) => (
+            <li class="flex items-center gap-x-2.5">
+              <span aria-hidden="true">/</span>
+              {crumb.href ? (
+                <a href={crumb.href} class="text-muted hover:text-ink no-underline">
+                  {crumb.label}
+                </a>
+              ) : (
+                <span aria-current="page">{crumb.label}</span>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+    <div class="mt-[clamp(32px,5vw,56px)]">
+      <SectionHeading as="h1" size="xl" eyebrow={eyebrow} title={title} />
+      {
+        lead && (
+          <p class="text-muted m-0 mt-3 text-[clamp(16px,1.8vw,20px)] leading-[1.6] font-medium text-balance [word-break:auto-phrase]">
+            {lead}
+          </p>
+        )
+      }
+    </div>
+    {
+      Astro.slots.has('default') && (
+        <div class="mt-[clamp(28px,4vw,40px)]">
+          <slot />
+        </div>
+      )
+    }
+  </div>
+</section>

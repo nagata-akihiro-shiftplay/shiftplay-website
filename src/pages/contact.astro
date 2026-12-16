@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import GhostHeading from '../components/GhostHeading.astro';
+import PageHeader from '../components/PageHeader.astro';
 import FormField from '../components/form/FormField.astro';
 import Input from '../components/form/Input.astro';
 import Textarea from '../components/form/Textarea.astro';
@@ -14,18 +14,16 @@ import FormSuccessPanel from '../components/form/FormSuccessPanel.astro';
   title="お問い合わせ｜株式会社ShiftPlay"
   description="ホームページ制作やAI活用支援について、お気軽にご相談ください。株式会社ShiftPlayのお問い合わせフォームです。"
 >
-  <section class="container-form section-px pt-[clamp(36px,6vw,64px)] pb-[clamp(56px,7vw,88px)]">
-    <GhostHeading
-      watermark="CONTACT"
-      label="お問い合わせ"
-      watermarkClass="text-[clamp(44px,9vw,92px)]"
-      labelRowClass="mb-7"
-      headingLevel="h1"
-    />
-
+  <PageHeader
+    eyebrow="CONTACT"
+    title="お問い合わせ"
+    breadcrumb={[{ label: 'お問い合わせ' }]}
+    containerClass="container-form"
+  />
+  <section class="container-form section-px pt-[clamp(40px,6vw,64px)] pb-[clamp(56px,7vw,88px)]">
     <div data-form-root>
       <div data-form-content>
-        <p class="m-0 mb-5 text-[19px] leading-[1.7] font-extrabold">
+        <p class="m-0 mb-5 text-[19px] leading-[1.7] font-bold">
           ホームページ制作やAI活用支援について、お気軽にご相談ください。
         </p>
         <p class="text-muted m-0 mb-9 text-sm leading-[1.9]">

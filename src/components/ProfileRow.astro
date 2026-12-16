@@ -1,5 +1,7 @@
 ---
-// Label/value row for a definition-list-style info table (README: Company's "03 会社情報").
+// Label/value row of the 会社概要 table. Every row uses one 24px line box (leading-6), so
+// the Instagram link beside the table on Home can be lined up with the last row
+// (営業時間) by giving it the same line box and bottom padding.
 interface Props {
   label: string;
   value: string;
@@ -8,7 +10,11 @@ interface Props {
 const { label, value } = Astro.props;
 ---
 
-<div class="border-border-soft flex flex-wrap gap-x-6 gap-y-2 border-b py-[18px]">
-  <div class="text-muted w-[140px] flex-none text-sm font-bold">{label}</div>
-  <div class="text-ink min-w-[200px] flex-1 text-[15px] leading-[1.8]">{value}</div>
+<div class="border-border flex gap-4 border-b px-1 py-[22px] min-[701px]:gap-6">
+  <dt
+    class="text-faint w-[76px] flex-none text-[13px]/6 min-[701px]:w-[120px] min-[701px]:text-sm/6"
+  >
+    {label}
+  </dt>
+  <dd class="text-ink m-0 min-w-0 flex-1 text-sm/6 min-[701px]:text-[15px]/6">{value}</dd>
 </div>

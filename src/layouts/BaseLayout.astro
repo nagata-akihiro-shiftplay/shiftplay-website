@@ -19,6 +19,9 @@ const ogImageURL = ogImage ? new URL(ogImage, Astro.site) : undefined;
 // Lighthouse (render-blocking-insight, 2026-07-22): the Google Fonts stylesheet
 // was blocking first paint by ~1s. Loaded async below via the standard
 // preload+swap pattern, with a <noscript> fallback for JS-disabled clients.
+// Inter is only for English eyebrows and numerals (--font-en in global.css).
+const fontsHref =
+  'https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap';
 ---
 
 <!doctype html>
@@ -49,22 +52,10 @@ const ogImageURL = ogImage ? new URL(ogImage, Astro.site) : undefined;
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-      media="print"
-      onload="this.media='all'"
-    />
+    <link rel="preload" as="style" href={fontsHref} />
+    <link href={fontsHref} rel="stylesheet" media="print" onload="this.media='all'" />
     <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet"
-      />
+      <link href={fontsHref} rel="stylesheet" />
     </noscript>
   </head>
   <body class="bg-page text-ink font-sans antialiased">

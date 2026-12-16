@@ -1,0 +1,21 @@
+---
+// Ruled list of short service features with square navy bullets (/services/*).
+interface Props {
+  items: string[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul
+  class="border-border m-0 grid list-none gap-x-8 border-t p-0 min-[561px]:grid-cols-2 min-[1025px]:grid-cols-3"
+>
+  {
+    items.map((item) => (
+      <li class="border-border flex items-center gap-3 border-b py-4 text-sm min-[701px]:text-[15px]">
+        <span class="bg-accent h-1.5 w-1.5 flex-none" aria-hidden="true" />
+        {item}
+      </li>
+    ))
+  }
+</ul>

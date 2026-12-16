@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import GhostHeading from '../components/GhostHeading.astro';
+import PageHeader from '../components/PageHeader.astro';
 import PolicySection from '../components/PolicySection.astro';
 import PolicyList from '../components/PolicyList.astro';
 
@@ -43,14 +43,13 @@ const articles = [
   title="プライバシーポリシー｜株式会社ShiftPlay"
   description="株式会社ShiftPlayのプライバシーポリシーです。個人情報の収集・利用目的・第三者提供・安全管理等について定めています。"
 >
-  <section class="container-privacy section-px pt-[clamp(36px,6vw,64px)] pb-[clamp(56px,7vw,88px)]">
-    <GhostHeading
-      watermark="PRIVACY POLICY"
-      label="プライバシーポリシー"
-      watermarkClass="text-[clamp(36px,7vw,68px)]"
-      headingLevel="h1"
-    />
-
+  <PageHeader
+    eyebrow="PRIVACY POLICY"
+    title="プライバシーポリシー"
+    breadcrumb={[{ label: 'プライバシーポリシー' }]}
+    containerClass="container-privacy"
+  />
+  <section class="container-privacy section-px pt-[clamp(40px,6vw,64px)] pb-[clamp(56px,7vw,88px)]">
     <p class="text-muted m-0 mb-8 text-sm leading-[1.9]">
       株式会社ShiftPlay(以下「当社」という)は、お客様の個人情報を適切に取り扱うことの重要性を認識し、以下のプライバシーポリシーを定め、個人情報保護の体制を整えるものとします。
     </p>

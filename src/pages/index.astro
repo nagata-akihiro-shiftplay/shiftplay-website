@@ -3,34 +3,35 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
-import HeroVisual from '../components/HeroVisual.astro';
-import HomeSectionHeading from '../components/HomeSectionHeading.astro';
+import SectionHeading from '../components/SectionHeading.astro';
 import ProfileRow from '../components/ProfileRow.astro';
 import RevealOnScroll from '../components/RevealOnScroll.astro';
-import Divider from '../components/Divider.astro';
 
 const instagramUrl = 'https://www.instagram.com/akihirovlog_/';
 
-const heroCta =
-  'ease-[ease] gap-2 rounded-button py-3.5 text-[15px] transition-transform duration-100 active:scale-[0.97]';
+// Hero portrait. Temporarily the same CEO photo as 会社概要 (square, cropped to 4:5 here)
+// until the dedicated hero photo is delivered; then put it in public/images/hero/ and
+// point this at it with its real width/height.
+const heroPhoto = { src: '/images/people/ceo.jpg', width: 600, height: 600 };
+
+const ctaClass =
+  'rounded-button gap-2 px-7 py-4 text-[15px] transition-transform duration-100 active:scale-[0.97]';
 
 // Keeps anchor targets (/#services, /#company) clear of the sticky header.
-const sectionClass = 'container-full section-px scroll-mt-28 py-[clamp(28px,5vw,56px)]';
+const sectionInner = 'container-full section-px py-[clamp(64px,9vw,104px)]';
 
 const services = [
   {
-    label: '01 / ホームページ制作',
+    label: '01 — WEBSITE',
     title: 'ホームページ制作',
     description: '会社やサービスの魅力がきちんと伝わる、見やすく使いやすいWebサイトを制作します。',
     href: '/services/website',
-    dark: true,
   },
   {
-    label: '02 / AI活用支援',
+    label: '02 — AI SUPPORT',
     title: 'その他AI支援',
     description: 'AI導入・業務効率化・文章作成など、日々の仕事を軽くする仕組みづくりを伴走します。',
     href: '/services/ai',
-    dark: false,
   },
 ];
 
@@ -65,187 +66,181 @@ const reasons = [
   title="株式会社ShiftPlay｜AIを活用したホームページ制作・AI活用支援"
   description="株式会社ShiftPlayは、AIエージェントを活用してホームページ制作・AI活用支援を行う会社です。スピードと柔軟性を強みに、中小事業者・個人事業主のアイデアを最適な形で実現します。"
 >
-  <section
-    class="container-full section-px flex flex-wrap items-stretch gap-[clamp(32px,5vw,56px)] pt-[clamp(32px,6vw,60px)] pb-[clamp(40px,6vw,68px)]"
-  >
+  <section class="bg-surface">
+    {
+      /* Desktop: copy + buttons on the left (rows 2–3 of a 1fr/auto/auto/1fr grid, so the
+        pair is vertically centred), photo on the right spanning all rows. Phone: one
+        column in source order — copy, photo, buttons. */
+    }
     <div
-      class="order-1 flex min-w-[300px] flex-1 basis-[480px] flex-col justify-center gap-[22px] max-[700px]:order-2"
+      class="container-full section-px grid items-center gap-x-16 pt-[clamp(40px,7vw,80px)] pb-[clamp(48px,7vw,80px)] min-[861px]:grid-cols-[minmax(0,1fr)_minmax(0,400px)] min-[861px]:grid-rows-[1fr_auto_auto_1fr]"
     >
-      <h1
-        class="m-0 text-[clamp(32px,4.8vw,54px)] leading-[1.28] font-extrabold tracking-[-0.01em]"
-      >
-        働き方を<br /><span class="text-accent">Shift</span>して<br />毎日をもっと<br /><span
-          class="text-accent">Playful</span
-        >に！
-      </h1>
-      <p class="text-muted m-0 max-w-[34em] text-base leading-[1.9]">
-        株式会社ShiftPlayは、AIエージェントを活用してホームページ制作・AI活用支援を行う会社です。AIの力で開発プロセスを効率化し、スピードと柔軟性を強みに、中小事業者・個人事業主のアイデアを最適な形で実現します。
-      </p>
-      <div class="mt-1.5 flex flex-wrap gap-3.5">
-        <Button href="/contact" variant="solid" class={`${heroCta} px-[26px]`}>
-          <Icon slot="icon" name="mail" size={16} />お問い合わせ
-        </Button>
-        <Button href="#services" variant="outline" class={`${heroCta} px-6`}>
-          事業内容を見る
-        </Button>
+      <div class="flex flex-col gap-[clamp(14px,2vw,28px)] min-[861px]:row-start-2">
+        <p
+          class="text-eyebrow m-0 flex items-center gap-3 text-xs tracking-[0.04em] min-[701px]:text-sm"
+        >
+          <span class="bg-eyebrow h-px w-7" aria-hidden="true"
+          ></span>AIを活用したホームページ制作・AI活用支援
+        </p>
+        <h1 class="m-0 text-[clamp(30px,4.4vw,50px)] leading-[1.45] font-bold tracking-[0.01em]">
+          働き方をShiftして、<br />毎日をもっと<br class="min-[701px]:hidden" />Playfulに。
+        </h1>
+        <p class="text-muted m-0 max-w-[34em] text-sm leading-[1.95] min-[701px]:text-base">
+          株式会社ShiftPlayは、AIエージェントを活用してホームページ制作・AI活用支援を行う会社です。AIの力で開発プロセスを効率化し、スピードと柔軟性を強みに、中小事業者・個人事業主のアイデアを最適な形で実現します。
+        </p>
       </div>
-    </div>
-    <div
-      class="order-2 min-h-[320px] min-w-[280px] flex-1 basis-[420px] max-[700px]:order-1 max-[700px]:min-h-[130px]"
-    >
-      <HeroVisual />
+      <div
+        class="mt-7 min-[861px]:col-start-2 min-[861px]:row-span-4 min-[861px]:row-start-1 min-[861px]:mt-0"
+      >
+        <Image
+          src={heroPhoto.src}
+          alt="代表取締役 永田晃大"
+          width={heroPhoto.width}
+          height={heroPhoto.height}
+          loading="eager"
+          class="rounded-card aspect-[4/5] w-full bg-[#dfe6ef] object-cover"
+        />
+      </div>
+      <div
+        class="mt-7 flex flex-col gap-3 min-[561px]:flex-row min-[561px]:flex-wrap min-[861px]:row-start-3 min-[861px]:mt-9 min-[861px]:gap-3.5"
+      >
+        <Button href="/contact" variant="solid" class={ctaClass}>お問い合わせ</Button>
+        <Button href="#services" variant="outline" class={ctaClass}>事業内容を見る</Button>
+      </div>
     </div>
   </section>
 
-  <Divider containerClass="container-full" />
+  <RevealOnScroll as="section" id="services" class="scroll-mt-20">
+    <div class={sectionInner}>
+      <SectionHeading
+        eyebrow="SERVICE"
+        title="サービス"
+        lead="AIの力で、アイデアを最速でかたちに。"
+      />
+      <div class="mt-[clamp(28px,4vw,48px)] grid gap-4 min-[701px]:grid-cols-2 min-[701px]:gap-6">
+        {
+          services.map((service) => (
+            <a
+              href={service.href}
+              class="rounded-card border-border text-ink flex flex-col gap-3 border bg-white p-[clamp(24px,3.5vw,40px)] no-underline transition-[translate,box-shadow,border-color] duration-200 ease-out hover:border-[#c5cedb] hover:shadow-[0_12px_30px_rgba(22,41,74,0.08)] active:scale-[0.99] motion-safe:hover:-translate-y-[3px]"
+            >
+              <span class="font-en text-eyebrow text-xs font-semibold tracking-[0.14em] min-[701px]:text-[13px]">
+                {service.label}
+              </span>
+              <h3 class="m-0 text-[clamp(20px,2.2vw,24px)] font-bold">{service.title}</h3>
+              <p class="text-muted m-0 text-sm leading-[1.9] min-[701px]:text-[15px]">
+                {service.description}
+              </p>
+              <span class="border-border text-accent mt-auto flex items-center gap-2 border-t pt-4 text-sm font-bold min-[701px]:mt-3 min-[701px]:pt-5">
+                詳しく見る
+                <Icon name="arrow-right" size={16} />
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </RevealOnScroll>
 
-  <RevealOnScroll as="section" id="services" class={sectionClass}>
-    <HomeSectionHeading
-      eyebrow="SERVICE"
-      title="サービス"
-      lead="AIの力で、アイデアを最速でかたちに。"
-    />
-    <div class="mt-[clamp(24px,4vw,40px)] grid gap-5 min-[701px]:grid-cols-2">
-      {
-        services.map((service) => (
+  <RevealOnScroll as="section" id="company" class="bg-surface scroll-mt-20">
+    <div class={sectionInner}>
+      <SectionHeading eyebrow="COMPANY" title="会社概要" />
+      <div
+        class="mt-[clamp(28px,4vw,48px)] flex flex-col gap-10 min-[1100px]:flex-row min-[1100px]:items-stretch min-[1100px]:gap-[clamp(40px,5vw,72px)]"
+      >
+        <div class="flex min-w-0 flex-col min-[1100px]:flex-[1_1_400px]">
+          <div class="flex items-center gap-4 min-[701px]:gap-5">
+            <Image
+              src="/images/people/ceo.jpg"
+              alt="代表取締役 永田晃大"
+              width={600}
+              height={600}
+              loading="lazy"
+              class="h-20 w-20 rounded-full object-cover min-[701px]:h-24 min-[701px]:w-24"
+            />
+            <div>
+              <p class="text-faint m-0 text-xs">代表取締役</p>
+              <p class="m-0 mt-1 text-lg font-bold min-[701px]:text-xl">永田晃大</p>
+            </div>
+          </div>
+          <p class="text-muted m-0 mt-6 text-sm leading-[1.95]">
+            ソフトウェアエンジニアとしてキャリアをスタートし、個人でブログやInstagramでの情報発信を開始。その後、2026年に株式会社ShiftPlayを設立。現在はAIエージェントを活用したホームページ制作や、AI導入・業務効率化の支援に取り組んでいます。日々の活動や挑戦はInstagramで発信中。
+          </p>
+          {
+            /* mt-auto pins this to the bottom of the column, which stretches to the table's
+              height at 1100px+ (narrower, the two stack). Same 24px line box and 22px+1px bottom padding as a
+              ProfileRow, so it lines up with the 営業時間 row beside it. */
+          }
           <a
-            href={service.href}
-            class:list={[
-              'rounded-card flex flex-col gap-3 p-[clamp(24px,3.5vw,36px)] no-underline transition-[translate,scale,box-shadow] duration-200 ease-out hover:shadow-[0_12px_30px_rgba(20,22,28,0.08)] active:scale-[0.98] motion-safe:hover:-translate-y-[3px]',
-              service.dark ? 'bg-ink text-white' : 'border-border text-ink border bg-white',
-            ]}
+            href={instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-accent hover:text-accent-hover mt-5 flex items-center gap-2 self-start text-sm leading-6 font-bold no-underline min-[1100px]:mt-auto min-[1100px]:pt-5 min-[1100px]:pb-[23px]"
           >
-            <span
-              class:list={[
-                'text-xs font-bold tracking-[0.08em]',
-                service.dark ? 'text-disabled' : 'text-accent',
-              ]}
-            >
-              {service.label}
-            </span>
-            <h3 class="m-0 text-[clamp(20px,2.4vw,24px)] font-extrabold">{service.title}</h3>
-            <p
-              class:list={[
-                'm-0 text-sm leading-[1.8]',
-                service.dark ? 'text-disabled' : 'text-muted',
-              ]}
-            >
-              {service.description}
-            </p>
-            <Icon
-              name="arrow-right"
-              size={18}
-              class={service.dark ? 'mt-auto self-end text-white' : 'text-accent mt-auto self-end'}
+            <Icon name="instagram" size={18} />Instagram：@akihirovlog_<Icon
+              name="arrow-up-right"
+              size={14}
             />
           </a>
-        ))
-      }
+        </div>
+        <dl
+          class="border-accent m-0 min-w-0 border-t-2 min-[1100px]:flex-[1.2_1_440px] min-[1100px]:self-start"
+        >
+          {profile.map((row) => <ProfileRow label={row.label} value={row.value} />)}
+        </dl>
+      </div>
     </div>
   </RevealOnScroll>
 
-  <Divider containerClass="container-full" />
+  <RevealOnScroll as="section">
+    <div class={sectionInner}>
+      <SectionHeading eyebrow="REASON" title="選ばれる理由" />
+      <ol
+        class="m-0 mt-[clamp(28px,4vw,48px)] grid list-none gap-4 p-0 min-[861px]:grid-cols-3 min-[861px]:gap-6"
+      >
+        {
+          reasons.map((reason) => (
+            <li class="rounded-card border-border flex flex-col gap-3 border bg-white px-[clamp(22px,2.6vw,32px)] py-[clamp(26px,3vw,36px)]">
+              <div class="font-en text-accent text-[clamp(26px,2.6vw,32px)] leading-none font-bold">
+                {reason.num}
+              </div>
+              <h3 class="m-0 text-[17px] leading-[1.6] font-bold text-balance [word-break:auto-phrase] min-[701px]:text-lg">
+                {reason.title}
+              </h3>
+              <p class="text-muted m-0 text-sm leading-[1.95]">{reason.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </RevealOnScroll>
 
-  <RevealOnScroll as="section" id="company" class={sectionClass}>
-    <HomeSectionHeading eyebrow="COMPANY" title="会社概要" />
+  <section class="bg-band text-white">
     <div
-      class="mt-[clamp(28px,4vw,44px)] flex flex-col gap-10 min-[861px]:flex-row min-[861px]:gap-[clamp(40px,5vw,72px)]"
+      class="container-full section-px flex flex-col gap-8 py-[clamp(56px,8vw,88px)] min-[861px]:flex-row min-[861px]:items-center min-[861px]:justify-between min-[861px]:gap-16"
     >
-      <div class="min-[861px]:flex-[0_1_400px]">
-        <Image
-          src="/images/people/ceo.jpg"
-          alt="代表取締役 永田晃大"
-          width={600}
-          height={600}
-          loading="lazy"
-          class="h-[120px] w-[120px] rounded-full object-cover"
+      <div class="min-w-0 min-[861px]:flex-[1_1_460px]">
+        <SectionHeading
+          eyebrow="CONTACT"
+          title="まずは、お気軽にご相談ください。"
+          lead="ホームページを作りたい・改修したい、業務にAIを取り入れたい、何から始めればいいか分からない。そんな段階でも大丈夫です。課題やアイデアをお聞きしながら、最適な進め方を一緒に考えます。"
+          tone="dark"
         />
-        <p class="m-0 mt-5 flex flex-wrap items-baseline gap-x-3">
-          <span class="text-xl font-extrabold">永田晃大</span>
-          <span class="text-faint text-xs">代表取締役</span>
-        </p>
-        <p class="text-muted m-0 mt-4 text-sm leading-[1.9]">
-          ソフトウェアエンジニアとしてキャリアをスタートし、個人でブログやInstagramでの情報発信を開始。その後、2026年に株式会社ShiftPlayを設立。現在はAIエージェントを活用したホームページ制作や、AI導入・業務効率化の支援に取り組んでいます。日々の活動や挑戦はInstagramで発信中。
-        </p>
-        <Button
-          href={instagramUrl}
-          external
-          variant="outline"
-          class="rounded-button mt-5 gap-2 px-[18px] py-3 text-sm"
-        >
-          <Icon slot="icon" name="instagram" size={17} />Instagram：@akihirovlog_<Icon
+      </div>
+      <div class="flex flex-col gap-3.5 min-[861px]:w-[340px] min-[861px]:flex-none">
+        <Button href="/contact" variant="white" class={`${ctaClass} w-full`}>
+          <Icon slot="icon" name="mail" size={17} />お問い合わせフォーム
+        </Button>
+        <Button href={instagramUrl} external variant="outline-light" class={`${ctaClass} w-full`}>
+          <Icon slot="icon" name="instagram" size={18} />Instagram DMで相談する<Icon
             name="arrow-up-right"
-            size={14}
+            size={15}
           />
         </Button>
-      </div>
-      <div
-        class="border-border rounded-block min-w-0 flex-1 border bg-white px-[clamp(24px,4vw,36px)] py-[clamp(4px,1vw,10px)] *:last:border-b-0 min-[861px]:self-start"
-      >
-        {profile.map((row) => <ProfileRow label={row.label} value={row.value} />)}
-      </div>
-    </div>
-  </RevealOnScroll>
-
-  <Divider containerClass="container-full" />
-
-  <RevealOnScroll as="section" class={sectionClass}>
-    <HomeSectionHeading eyebrow="REASON" title="選ばれる理由" />
-    <ol
-      class="m-0 mt-[clamp(28px,4vw,44px)] grid list-none gap-8 p-0 min-[861px]:grid-cols-3 min-[861px]:gap-6"
-    >
-      {
-        reasons.map((reason) => (
-          <li class="border-ink border-t pt-5">
-            <div class="text-accent text-2xl font-extrabold">{reason.num}</div>
-            <h3 class="m-0 mt-3 text-[17px] leading-[1.5] font-extrabold">{reason.title}</h3>
-            <p class="text-muted m-0 mt-2 text-sm leading-[1.9]">{reason.body}</p>
-          </li>
-        ))
-      }
-    </ol>
-  </RevealOnScroll>
-
-  <RevealOnScroll
-    as="section"
-    class="container-full section-px pt-[clamp(28px,5vw,56px)] pb-[clamp(40px,6vw,72px)]"
-  >
-    <div
-      class="border-border rounded-panel flex flex-col gap-8 border bg-white p-[clamp(28px,5vw,56px)] min-[861px]:flex-row min-[861px]:items-center min-[861px]:gap-12"
-    >
-      <div class="min-w-0 flex-1">
-        <HomeSectionHeading
-          eyebrow="CONTACT"
-          title="お問い合わせ"
-          lead="まずは、お気軽にご相談ください。"
-        />
-        <p class="text-muted m-0 mt-5 text-sm leading-[1.9]">
-          ホームページを作りたい・改修したい、業務にAIを取り入れたい、何から始めればいいか分からない。そんな段階でも大丈夫です。課題やアイデアをお聞きしながら、最適な進め方を一緒に考えます。
+        <p class="text-band-label m-0 mt-1 text-center text-[13px] leading-[1.8]">
+          受付時間 24時間｜通常1営業日以内にご返信します
         </p>
       </div>
-      <div
-        class="border-border bg-page rounded-card border p-[clamp(20px,3vw,28px)] min-[861px]:w-[340px]"
-      >
-        <p class="text-muted m-0 text-[13px] leading-[1.8]">
-          受付時間　24時間<br />通常1営業日以内にご返信します。
-        </p>
-        <div class="mt-5 flex flex-col gap-3">
-          <Button
-            href="/contact"
-            variant="solid"
-            class="rounded-button gap-2 px-5 py-3.5 text-[15px] transition-transform duration-100 active:scale-[0.97]"
-          >
-            <Icon slot="icon" name="mail" size={16} />お問い合わせフォーム
-          </Button>
-          <Button
-            href={instagramUrl}
-            external
-            variant="outline"
-            class="rounded-button gap-2 px-5 py-3.5 text-[15px] transition-transform duration-100 active:scale-[0.97]"
-          >
-            Instagram DMで相談する<Icon name="arrow-up-right" size={15} />
-          </Button>
-        </div>
-      </div>
     </div>
-  </RevealOnScroll>
+  </section>
 </BaseLayout>

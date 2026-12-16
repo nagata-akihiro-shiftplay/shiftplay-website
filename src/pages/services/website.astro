@@ -1,18 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import GhostHeading from '../../components/GhostHeading.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import AnchorNav from '../../components/AnchorNav.astro';
-import SectionTitle from '../../components/SectionTitle.astro';
-import TagChip from '../../components/TagChip.astro';
 import PriceTable from '../../components/PriceTable.astro';
 import FlowSteps from '../../components/FlowSteps.astro';
 import CTASection from '../../components/CTASection.astro';
+import SplitSection from '../../components/SplitSection.astro';
+import FeatureList from '../../components/FeatureList.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
 import RevealOnScroll from '../../components/RevealOnScroll.astro';
-import Divider from '../../components/Divider.astro';
-
-// Same width/edge as Home, so this page reads as Home's "サービス" section opened up, and
-// the 4-step flow has room to sit in one row on desktop.
-const sectionClass = 'container-full section-px scroll-mt-28 py-[clamp(28px,5vw,48px)]';
 
 const quickNav = [
   { num: '01', label: 'サービス概要', href: '#overview' },
@@ -71,58 +67,41 @@ const flow = [
   description="AIエージェントを活用したホームページ制作サービスです。構成・原稿整理からデザイン・実装・公開まで一貫して対応します。初期費用100,000円〜(税別)。"
   activeNav="service"
 >
-  <section class="container-full section-px pt-[clamp(36px,6vw,64px)] pb-[clamp(24px,4vw,40px)]">
-    <GhostHeading
-      watermark="WEBSITE"
-      label="ホームページ制作"
-      watermarkClass="text-[clamp(40px,8vw,76px)]"
-      labelRowClass="mb-5"
-      headingLevel="h1"
-    />
-    <p class="m-0 mb-8 text-[clamp(20px,2.6vw,26px)] leading-[1.5] font-extrabold">
-      伝えたいことを整理し、伝わるWebサイトへ。
-    </p>
+  <PageHeader
+    eyebrow="SERVICE 01 — WEBSITE"
+    title="ホームページ制作"
+    lead="伝えたいことを整理し、伝わるWebサイトへ。"
+    breadcrumb={[{ label: 'サービス', href: '/#services' }, { label: 'ホームページ制作' }]}
+  >
     <AnchorNav items={quickNav} />
-  </section>
+  </PageHeader>
 
-  <section id="overview" class={sectionClass}>
-    <SectionTitle eyebrow="OVERVIEW" subLabel="01 — サービス概要" />
-    <p class="text-muted m-0 mb-6 max-w-[46em] text-[15px] leading-[1.9]">
+  <SplitSection id="overview" eyebrow="01 — OVERVIEW" title="サービス概要">
+    <p class="m-0 text-[15px] leading-[2] text-[#2e3847] min-[701px]:text-base">
       会社やサービスの魅力がきちんと伝わる、見やすく使いやすいWebサイトを制作します。AIエージェントとの協働を前提に、構成・原稿整理からデザイン・実装・公開までを一貫して担当。制作期間の短縮とコストの最適化につなげます。これから初めてホームページを持ちたい方も、今のサイトを作り直したい方も、まずはお気軽にご相談ください。
     </p>
-    <div class="flex flex-wrap gap-2.5">
-      {
-        features.map((item) => (
-          <TagChip class="rounded-lg px-4 py-[9px] text-[13px]">{item}</TagChip>
-        ))
-      }
+    <div class="mt-8">
+      <FeatureList items={features} />
     </div>
-  </section>
+  </SplitSection>
 
-  <Divider containerClass="container-full" />
-
-  <RevealOnScroll as="section" id="price" class={sectionClass}>
-    <SectionTitle eyebrow="PRICE" subLabel="02 — 料金" />
+  <SplitSection id="price" eyebrow="02 — PRICE" title="料金" tone="surface">
     <PriceTable rows={prices} notes={priceNotes} />
+  </SplitSection>
+
+  <RevealOnScroll as="section" id="flow" class="scroll-mt-20">
+    <div class="container-full section-px py-[clamp(56px,7vw,88px)]">
+      <SectionHeading eyebrow="03 — FLOW" title="制作の流れ" size="md" />
+      <div class="mt-[clamp(28px,4vw,44px)]">
+        <FlowSteps steps={flow} />
+      </div>
+    </div>
   </RevealOnScroll>
 
-  <Divider containerClass="container-full" />
-
-  <RevealOnScroll
-    as="section"
-    id="flow"
-    class="container-full section-px scroll-mt-28 pt-[clamp(28px,5vw,48px)] pb-[clamp(56px,7vw,80px)]"
-  >
-    <SectionTitle eyebrow="FLOW" subLabel="03 — 制作の流れ" />
-    <FlowSteps steps={flow} />
-  </RevealOnScroll>
-
-  <section class="container-full section-px pb-[clamp(56px,7vw,80px)]">
-    <CTASection
-      heading="ホームページ制作についてのご相談はこちら"
-      description="まずはお気軽にお問い合わせください。担当者より折り返しご連絡いたします。"
-      ctaLabel="お問い合わせ"
-      ctaHref="/contact"
-    />
-  </section>
+  <CTASection
+    heading="ホームページ制作についてのご相談はこちら"
+    description="まずはお気軽にお問い合わせください。担当者より折り返しご連絡いたします。"
+    ctaLabel="お問い合わせ"
+    ctaHref="/contact"
+  />
 </BaseLayout>

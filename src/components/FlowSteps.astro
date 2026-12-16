@@ -1,9 +1,6 @@
 ---
-// Numbered step cards shared by the /services/* pages: 4 across with arrows between on
-// desktop, 2 across on tablet, stacked on mobile. Each card lifts on hover; the lift sits
-// on the inner <div> so the arrows between cards stay put.
-import Icon from './Icon.astro';
-
+// Numbered steps shared by the /services/* pages: a thick navy rule over each step,
+// 4 across on desktop, 2 on tablet, stacked on phones.
 interface Step {
   num: string;
   title: string;
@@ -17,26 +14,15 @@ interface Props {
 const { steps } = Astro.props;
 ---
 
-<ol
-  class="m-0 grid list-none gap-4 p-0 min-[701px]:grid-cols-2 min-[861px]:grid-cols-4 min-[861px]:gap-8"
->
+<ol class="m-0 grid list-none gap-x-6 gap-y-8 p-0 min-[701px]:grid-cols-2 min-[1025px]:grid-cols-4">
   {
-    steps.map((step, i) => (
-      <li class="relative">
-        {/* Tailwind v4's translate-* sets the `translate` property, not `transform`,
-            so the transition has to name it or the lift snaps instead of easing. */}
-        <div class="border-border rounded-card h-full border bg-white p-[clamp(20px,2.4vw,28px)] transition-[translate,box-shadow] duration-200 ease-out hover:shadow-[0_12px_30px_rgba(20,22,28,0.08)] motion-safe:hover:-translate-y-1">
-          <div class="text-accent text-2xl font-extrabold">{step.num}</div>
-          <h3 class="m-0 mt-3 text-base font-extrabold">{step.title}</h3>
-          <p class="text-muted m-0 mt-2 text-[13px] leading-[1.9]">{step.description}</p>
+    steps.map((step) => (
+      <li class="border-accent border-t-[3px] pt-6">
+        <div class="font-en text-eyebrow text-xs font-semibold tracking-[0.12em] min-[701px]:text-[13px]">
+          STEP {step.num}
         </div>
-        {i < steps.length - 1 && (
-          <Icon
-            name="arrow-right"
-            size={18}
-            class="text-faint absolute top-1/2 -right-[25px] hidden -translate-y-1/2 min-[861px]:block"
-          />
-        )}
+        <h3 class="m-0 mt-2 text-[17px] font-bold min-[701px]:text-lg">{step.title}</h3>
+        <p class="text-muted m-0 mt-3 text-sm leading-[1.9]">{step.description}</p>
       </li>
     ))
   }

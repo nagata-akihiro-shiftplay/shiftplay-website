@@ -1,7 +1,6 @@
 ---
-// Dark rounded closing CTA banner (README: Training's closing "生成AI法人研修についてのご相談は
-// こちら"). Only Training uses it today, but the shape (dark panel, heading+description left,
-// solid CTA right) is generic enough to reuse verbatim on future pages that end the same way.
+// Closing navy band at the bottom of the /services/* pages: heading + description on the
+// left, a white CTA on the right (stacks on phones).
 import Button from './Button.astro';
 import Icon from './Icon.astro';
 
@@ -15,19 +14,22 @@ interface Props {
 const { heading, description, ctaLabel, ctaHref } = Astro.props;
 ---
 
-<div
-  class="bg-ink rounded-panel flex flex-wrap items-center justify-between gap-6 p-[clamp(28px,5vw,48px)]"
->
-  <div class="text-white">
-    <div class="mb-2 text-[19px] font-extrabold">{heading}</div>
-    <div class="text-disabled text-sm">{description}</div>
-  </div>
-  <Button
-    href={ctaHref}
-    variant="solid-footer"
-    class="rounded-button gap-2 px-[26px] py-3.5 text-[15px]"
+<section class="bg-band text-white">
+  <div
+    class="container-full section-px flex flex-col gap-7 py-[clamp(48px,6vw,72px)] min-[861px]:flex-row min-[861px]:items-center min-[861px]:justify-between min-[861px]:gap-12"
   >
-    <Icon slot="icon" name="mail" size={16} />
-    {ctaLabel}
-  </Button>
-</div>
+    <div class="min-w-0">
+      <h2 class="m-0 text-[clamp(21px,2.4vw,26px)] leading-[1.5] font-bold">{heading}</h2>
+      <p class="text-band-sub m-0 mt-3 text-sm leading-[1.9] min-[701px]:text-[15px]">
+        {description}
+      </p>
+    </div>
+    <Button
+      href={ctaHref}
+      variant="white"
+      class="rounded-button flex-none gap-2 px-10 py-4 text-[15px] transition-transform duration-100 active:scale-[0.97]"
+    >
+      {ctaLabel}<Icon name="arrow-right" size={16} />
+    </Button>
+  </div>
+</section>

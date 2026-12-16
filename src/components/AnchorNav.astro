@@ -1,6 +1,5 @@
 ---
-// Pill-shaped quick-nav row (README: Training "01 解決できる課題" etc., Company "01 ミッション"
-// etc. — identical markup/styling on both pages, only the item list differs).
+// In-page quick-nav row under a PageHeader ("01 サービス概要" / "02 料金" ...).
 interface NavItem {
   num: string;
   label: string;
@@ -14,14 +13,15 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<nav class="flex flex-wrap gap-2.5">
+<nav aria-label="ページ内リンク" class="flex flex-wrap gap-2.5">
   {
     items.map((item) => (
       <a
         href={item.href}
-        class="border-border text-muted hover:border-accent hover:text-accent rounded-full border px-4 py-[9px] text-[13px] font-semibold whitespace-nowrap no-underline"
+        class="rounded-button border-border text-ink hover:border-accent flex items-center gap-2.5 border bg-white px-4 py-3 text-[13px] whitespace-nowrap no-underline min-[701px]:px-5 min-[701px]:text-sm"
       >
-        {item.num} {item.label}
+        <span class="font-en text-eyebrow font-semibold">{item.num}</span>
+        {item.label}
       </a>
     ))
   }
